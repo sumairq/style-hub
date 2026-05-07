@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams, useParams } from 'react-router-dom';
 import { ArrowUpDown } from 'lucide-react';
 
 import api from '../api/axios.js';
@@ -23,14 +23,24 @@ const SORT_OPTIONS = [
 ];
 
 export default function Products() {
+  const { category: categoryParam } = useParams();
   const [params, setParams] = useSearchParams();
+
+  const routeCategory = categoryParam
+    ? categoryParam.charAt(0).toUpperCase() + categoryParam.slice(1)
+    : '';
+
   const [filters, setFilters] = useState(() => ({
     ...DEFAULT_FILTERS,
-    category: params.get('category') || '',
+    category: routeCategory || params.get('category') || '',
     search: params.get('search') || '',
     sort: params.get('sort') || '',
     page: Number(params.get('page')) || 1,
   }));
+
+  const handleFiltersChange = (newFilters) => {
+    setFilters(newFilters);
+  };
 
   const [data, setData] = useState({ items: [], totalPages: 1, total: 0 });
   const [loading, setLoading] = useState(true);
@@ -38,7 +48,7 @@ export default function Products() {
 
   // URL → filters (keeps Navbar navigation + back/forward working)
   useEffect(() => {
-    const urlCategory = params.get('category') || '';
+    const urlCategory = routeCategory || params.get('category') || '';
     const urlSearch = params.get('search') || '';
     const urlSort = params.get('sort') || '';
     const urlPage = Number(params.get('page')) || 1;
@@ -56,12 +66,12 @@ export default function Products() {
             page: urlPage,
           }
     );
-  }, [params]);
+  }, [params, routeCategory]);
 
-  // filters → URL
+  // filters → URL (category lives in the path on category routes, not in query params)
   useEffect(() => {
     const sp = new URLSearchParams();
-    if (filters.category) sp.set('category', filters.category);
+    if (!categoryParam && filters.category) sp.set('category', filters.category);
     if (filters.search) sp.set('search', filters.search);
     if (filters.sort) sp.set('sort', filters.sort);
     if (filters.page > 1) sp.set('page', String(filters.page));
@@ -119,7 +129,7 @@ export default function Products() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-[280px_1fr] gap-8">
-        <ProductFilters value={filters} onChange={setFilters} />
+        <ProductFilters value={filters} onChange={handleFiltersChange} />
 
         <div>
           {/* Grid toolbar — result count + sort */}

@@ -39,13 +39,13 @@ export default function Navbar() {
           <NavLink to="/products" className={navLink} end>
             Shop
           </NavLink>
-          <NavLink to="/products?category=Women" className={navLink}>
+          <NavLink to="/products/categories/women" className={navLink}>
             Women
           </NavLink>
-          <NavLink to="/products?category=Men" className={navLink}>
+          <NavLink to="/products/categories/men" className={navLink}>
             Men
           </NavLink>
-          <NavLink to="/products?category=Accessories" className={navLink}>
+          <NavLink to="/products/categories/accessories" className={navLink}>
             Accessories
           </NavLink>
         </nav>
@@ -111,9 +111,9 @@ export default function Navbar() {
         <div className="md:hidden border-t border-ink-100 bg-brand-50 px-5 py-4 space-y-2">
           <NavLink to="/" className="block py-1 text-sm" onClick={() => setOpen(false)}>Home</NavLink>
           <NavLink to="/products" className="block py-1 text-sm" onClick={() => setOpen(false)}>Shop</NavLink>
-          <NavLink to="/products?category=Women" className="block py-1 text-sm" onClick={() => setOpen(false)}>Women</NavLink>
-          <NavLink to="/products?category=Men" className="block py-1 text-sm" onClick={() => setOpen(false)}>Men</NavLink>
-          <NavLink to="/products?category=Accessories" className="block py-1 text-sm" onClick={() => setOpen(false)}>Accessories</NavLink>
+          <NavLink to="/products/categories/women" className="block py-1 text-sm" onClick={() => setOpen(false)}>Women</NavLink>
+          <NavLink to="/products/categories/men" className="block py-1 text-sm" onClick={() => setOpen(false)}>Men</NavLink>
+          <NavLink to="/products/categories/accessories" className="block py-1 text-sm" onClick={() => setOpen(false)}>Accessories</NavLink>
           {isAdmin && (
             <NavLink to="/dashboard" className="block py-1 text-sm" onClick={() => setOpen(false)}>
               Dashboard

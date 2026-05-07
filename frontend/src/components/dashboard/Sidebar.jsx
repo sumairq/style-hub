@@ -48,7 +48,7 @@ export default function Sidebar() {
         <NavLink to="/dashboard" end className={linkClass}>
           <LayoutDashboard className="w-4 h-4" /> Overview
         </NavLink>
-        <NavLink to="/dashboard/products" className={linkClass}>
+        <NavLink to="/dashboard/products" className={linkClass} end>
           <Boxes className="w-4 h-4" /> Products
         </NavLink>
         <NavLink to="/dashboard/products/new" className={linkClass}>

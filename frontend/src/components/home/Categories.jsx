@@ -48,7 +48,7 @@ export default function Categories() {
         {cats.map((c, i) => (
           <Link
             key={c.name}
-            to={`/products?category=${c.name}`}
+            to={`/products/categories/${c.name.toLowerCase()}`}
             className="group relative rounded-2xl overflow-hidden aspect-[4/5] block"
           >
             <img

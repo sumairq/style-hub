@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { NavLink } from 'react-router-dom';
 import { Search, SlidersHorizontal } from 'lucide-react';
 
 const CATEGORIES = ['All', 'Men', 'Women', 'Kids', 'Accessories', 'Shoes'];
@@ -46,21 +47,17 @@ export default function ProductFilters({ value, onChange }) {
         <label className="label">Category</label>
         <div className="flex flex-wrap gap-1.5">
           {CATEGORIES.map((c) => {
-            const active = (value.category || 'All') === c;
+            const to = c === 'All' ? '/products' : `/products/categories/${c.toLowerCase()}`;
+            const pillClass = ({ isActive }) =>
+              `px-3 py-1.5 rounded-full text-xs tracking-tight border transition-all ${
+                isActive
+                  ? 'bg-ink-900 text-white border-ink-900'
+                  : 'bg-white text-ink-700 border-ink-200 hover:border-ink-400'
+              }`;
             return (
-              <button
-                key={c}
-                onClick={() =>
-                  onChange({ ...value, category: c === 'All' ? '' : c, page: 1 })
-                }
-                className={`px-3 py-1.5 rounded-full text-xs tracking-tight border transition-all ${
-                  active
-                    ? 'bg-ink-900 text-white border-ink-900'
-                    : 'bg-white text-ink-700 border-ink-200 hover:border-ink-400'
-                }`}
-              >
+              <NavLink key={c} to={to} end={c === 'All'} className={pillClass}>
                 {c}
-              </button>
+              </NavLink>
             );
           })}
         </div>
